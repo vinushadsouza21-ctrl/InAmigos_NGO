@@ -1,0 +1,510 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary);background:var(--color-background-primary)}
+:root{--nav-h:56px;--teal:#0F6E56;--teal-light:#E1F5EE;--amber:#BA7517;--amber-light:#FAEEDA;--coral:#993C1D;--coral-light:#FAECE7}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+section{padding:56px 0}
+.container{max-width:680px;margin:0 auto;padding:0 20px}
+.tag{display:inline-block;font-size:11px;font-weight:500;padding:4px 12px;border-radius:99px;letter-spacing:.04em;text-transform:uppercase}
+.tag-teal{background:#E1F5EE;color:#0F6E56}
+.tag-amber{background:#FAEEDA;color:#854F0B}
+.tag-coral{background:#FAECE7;color:#993C1D}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:var(--border-radius-md);font-size:14px;font-weight:500;cursor:pointer;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);text-decoration:none;transition:background .15s}
+.btn:hover{background:var(--color-background-secondary)}
+.btn-primary{background:#0F6E56;color:#fff;border-color:#0F6E56}
+.btn-primary:hover{background:#085041;color:#fff}
+.btn-outline{border-color:#0F6E56;color:#0F6E56}
+.btn-outline:hover{background:#E1F5EE}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem}
+.section-label{font-size:12px;font-weight:500;color:var(--color-text-secondary);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+h2.section-title{font-size:22px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px}
+.section-sub{font-size:15px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:2rem}
+.divider{height:0.5px;background:var(--color-border-tertiary);margin:0}
+nav{position:sticky;top:0;z-index:100;background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);height:var(--nav-h);display:flex;align-items:center}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;width:100%}
+.logo{display:flex;align-items:center;gap:8px;font-weight:500;font-size:15px;color:var(--color-text-primary);text-decoration:none}
+.logo-mark{width:28px;height:28px;border-radius:6px;background:#0F6E56;display:flex;align-items:center;justify-content:center}
+.logo-mark i{color:#fff;font-size:15px}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-link{font-size:13px;color:var(--color-text-secondary);padding:6px 10px;border-radius:var(--border-radius-md);cursor:pointer;text-decoration:none;border:none;background:none}
+.nav-link:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.nav-link.active{color:#0F6E56;font-weight:500}
+.hero{padding:64px 0 48px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.hero-eyebrow{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.pulse{width:8px;height:8px;border-radius:50%;background:#0F6E56;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero-title{font-size:32px;font-weight:500;line-height:1.25;margin-bottom:16px;color:var(--color-text-primary)}
+.hero-title em{font-style:normal;color:#0F6E56}
+.hero-desc{font-size:16px;color:var(--color-text-secondary);line-height:1.7;margin-bottom:28px;max-width:520px}
+.hero-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:40px}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;text-align:center}
+.stat-num{font-size:24px;font-weight:500;color:#0F6E56}
+.stat-label{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.causes-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.cause-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;background:var(--color-background-primary);position:relative;overflow:hidden}
+.cause-icon{width:36px;height:36px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.cause-icon i{font-size:18px}
+.cause-name{font-size:14px;font-weight:500;margin-bottom:4px}
+.cause-desc{font-size:13px;color:var(--color-text-secondary);line-height:1.5;margin-bottom:12px}
+.cause-progress-bg{height:3px;background:var(--color-border-tertiary);border-radius:99px;overflow:hidden}
+.cause-progress-fill{height:100%;border-radius:99px;transition:width .6s ease}
+.cause-footer{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.cause-raised{font-size:12px;font-weight:500}
+.cause-pct{font-size:11px;color:var(--color-text-secondary)}
+.impact-strip{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1.5rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.impact-num{font-size:20px;font-weight:500}
+.impact-lbl{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.programs-list{display:flex;flex-direction:column;gap:8px}
+.program-row{display:flex;align-items:center;gap:12px;padding:14px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);cursor:pointer;transition:border-color .15s}
+.program-row:hover{border-color:var(--color-border-secondary)}
+.prog-icon{width:32px;height:32px;border-radius:var(--border-radius-md);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.prog-icon i{font-size:16px}
+.prog-info{flex:1}
+.prog-name{font-size:13px;font-weight:500}
+.prog-tagline{font-size:12px;color:var(--color-text-secondary);margin-top:1px}
+.prog-tag{font-size:11px;padding:3px 8px;border-radius:99px}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.member-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;text-align:center}
+.avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;margin:0 auto 10px}
+.member-name{font-size:13px;font-weight:500;margin-bottom:2px}
+.member-role{font-size:11px;color:var(--color-text-secondary)}
+.testimonial-card{border-left:3px solid #0F6E56;padding:1rem 1.25rem;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;background:var(--color-background-secondary);margin-bottom:10px}
+.testimonial-text{font-size:14px;line-height:1.6;color:var(--color-text-primary);font-style:italic;margin-bottom:8px}
+.testimonial-author{font-size:12px;font-weight:500;color:var(--color-text-secondary)}
+.donate-box{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:2rem;text-align:center}
+.amount-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:1.5rem 0}
+.amount-btn{padding:10px 0;border-radius:var(--border-radius-md);font-size:14px;font-weight:500;cursor:pointer;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);transition:all .15s}
+.amount-btn:hover,.amount-btn.selected{background:#0F6E56;color:#fff;border-color:#0F6E56}
+.donate-cause-select{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:1rem 0}
+.cause-pill{padding:7px;border-radius:var(--border-radius-md);font-size:12px;cursor:pointer;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);color:var(--color-text-secondary);text-align:center;transition:all .15s}
+.cause-pill:hover,.cause-pill.sel{border-color:#0F6E56;color:#0F6E56;background:#E1F5EE}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contact-item{display:flex;align-items:flex-start;gap:10px;padding:14px;border-radius:var(--border-radius-md);background:var(--color-background-secondary)}
+.contact-icon{width:32px;height:32px;border-radius:var(--border-radius-md);background:#E1F5EE;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-icon i{font-size:16px;color:#0F6E56}
+.contact-label{font-size:11px;color:var(--color-text-secondary)}
+.contact-value{font-size:13px;font-weight:500;margin-top:1px}
+.footer{background:var(--color-background-secondary);border-top:0.5px solid var(--color-border-tertiary);padding:32px 0}
+.footer-inner{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
+.footer-brand p{font-size:13px;color:var(--color-text-secondary);margin-top:8px;line-height:1.6}
+.footer-col-title{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--color-text-secondary);margin-bottom:10px}
+.footer-link{display:block;font-size:13px;color:var(--color-text-secondary);text-decoration:none;margin-bottom:6px}
+.footer-link:hover{color:var(--color-text-primary)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding-top:16px;border-top:0.5px solid var(--color-border-tertiary);font-size:12px;color:var(--color-text-secondary)}
+.cert-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.cert{font-size:10px;padding:3px 8px;border-radius:99px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary)}
+.section-nav{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:2rem}
+.snav{font-size:12px;padding:5px 12px;border-radius:99px;cursor:pointer;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);color:var(--color-text-secondary);transition:all .15s}
+.snav:hover,.snav.active{background:#0F6E56;color:#fff;border-color:#0F6E56}
+.event-row{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.event-date{width:40px;text-align:center;flex-shrink:0}
+.event-day{font-size:20px;font-weight:500;line-height:1;color:#0F6E56}
+.event-month{font-size:10px;text-transform:uppercase;color:var(--color-text-secondary);letter-spacing:.06em}
+.event-title{font-size:14px;font-weight:500;margin-bottom:2px}
+.event-meta{font-size:12px;color:var(--color-text-secondary)}
+</style>
+
+<h2 class="sr-only">HopeForward Foundation — a complete NGO website with hero, causes, programs, donate, and contact sections</h2>
+
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <a class="logo" href="#">
+        <div class="logo-mark"><i class="ti ti-heart" aria-hidden="true"></i></div>
+        HopeForward
+      </a>
+      <div class="nav-links">
+        <a class="nav-link active" href="#home">Home</a>
+        <a class="nav-link" href="#causes">Causes</a>
+        <a class="nav-link" href="#programs">Programs</a>
+        <a class="nav-link" href="#events">Events</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <button class="btn btn-primary" style="padding:7px 14px;font-size:13px;margin-left:8px" onclick="scrollTo('donate')">Donate</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div id="home">
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">
+      <div class="pulse"></div>
+      <span class="tag tag-teal">Registered NGO · Section 8 · 80G & 12A Certified</span>
+    </div>
+    <h1 class="hero-title">Empowering communities.<br>Building <em>brighter futures</em>.</h1>
+    <p class="hero-desc">HopeForward Foundation works across education, women empowerment, animal welfare, and environmental conservation — touching lives in 22 states across India.</p>
+    <div class="hero-ctas">
+      <button class="btn btn-primary" onclick="scrollTo('donate')"><i class="ti ti-heart" aria-hidden="true"></i> Donate now</button>
+      <button class="btn btn-outline" onclick="scrollTo('programs')"><i class="ti ti-users" aria-hidden="true"></i> Volunteer with us</button>
+    </div>
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-num">50,000+</div>
+        <div class="stat-label">Lives touched</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">22</div>
+        <div class="stat-label">States active</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">200+</div>
+        <div class="stat-label">Volunteers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="padding:48px 0;border-bottom:0.5px solid var(--color-border-tertiary)">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start">
+      <div>
+        <p class="section-label">Our story</p>
+        <h2 class="section-title">Who we are</h2>
+        <p style="font-size:14px;color:var(--color-text-secondary);line-height:1.7;margin-bottom:1rem">Founded in 2020, HopeForward Foundation is a Section 8 non-profit registered with the Central Government. We hold 80G & 12A certifications for donor transparency and are CSR-1 registered for corporate partnerships.</p>
+        <p style="font-size:14px;color:var(--color-text-secondary);line-height:1.7;margin-bottom:1.25rem">Our ISO 9001:2015 and NITI Aayog registrations reflect our commitment to high operational standards and alignment with national development goals.</p>
+        <div class="cert-badges">
+          <span class="cert">80G Certified</span>
+          <span class="cert">12A Certified</span>
+          <span class="cert">CSR-1</span>
+          <span class="cert">NITI Aayog</span>
+          <span class="cert">ISO 9001:2015</span>
+        </div>
+      </div>
+      <div>
+        <div class="impact-strip" style="grid-template-columns:1fr 1fr;gap:12px">
+          <div style="text-align:left">
+            <div class="impact-num" style="color:#0F6E56">2020</div>
+            <div class="impact-lbl">Year founded</div>
+          </div>
+          <div style="text-align:left">
+            <div class="impact-num" style="color:#0F6E56">6</div>
+            <div class="impact-lbl">Active programs</div>
+          </div>
+          <div style="text-align:left">
+            <div class="impact-num" style="color:#0F6E56">28</div>
+            <div class="impact-lbl">States reached</div>
+          </div>
+          <div style="text-align:left">
+            <div class="impact-num" style="color:#BA7517">100%</div>
+            <div class="impact-lbl">Donation transparency</div>
+          </div>
+        </div>
+        <div style="margin-top:12px;padding:1rem;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary)">
+          <p style="font-size:13px;font-style:italic;color:var(--color-text-secondary);line-height:1.6">"Every contribution is directed towards essential causes — food, education, women empowerment, animal welfare, and environmental sustainability."</p>
+          <p style="font-size:12px;font-weight:500;color:var(--color-text-primary);margin-top:8px">— Govind Shukla, Founder & CEO</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<section id="causes" style="border-bottom:0.5px solid var(--color-border-tertiary)">
+  <div class="container">
+    <p class="section-label">Where your donation goes</p>
+    <h2 class="section-title">Our causes</h2>
+    <p class="section-sub">Six focused initiatives, each targeting a critical dimension of community wellbeing.</p>
+    <div class="causes-grid">
+      <div class="cause-card">
+        <div class="cause-icon" style="background:#E1F5EE"><i class="ti ti-book" style="color:#0F6E56" aria-hidden="true"></i></div>
+        <div class="cause-name">BachpanSala</div>
+        <div class="cause-desc">Quality education for underprivileged children — nurturing young minds for a brighter tomorrow.</div>
+        <div class="cause-progress-bg"><div class="cause-progress-fill" style="width:72%;background:#0F6E56"></div></div>
+        <div class="cause-footer">
+          <span class="cause-raised" style="color:#0F6E56">₹3.6L raised</span>
+          <span class="cause-pct">72% of goal</span>
+        </div>
+      </div>
+      <div class="cause-card">
+        <div class="cause-icon" style="background:#FAEEDA"><i class="ti ti-arrow-up-right" style="color:#854F0B" aria-hidden="true"></i></div>
+        <div class="cause-name">Udaan</div>
+        <div class="cause-desc">Women empowerment through skill development, financial literacy, and entrepreneurship support.</div>
+        <div class="cause-progress-bg"><div class="cause-progress-fill" style="width:58%;background:#BA7517"></div></div>
+        <div class="cause-footer">
+          <span class="cause-raised" style="color:#BA7517">₹2.9L raised</span>
+          <span class="cause-pct">58% of goal</span>
+        </div>
+      </div>
+      <div class="cause-card">
+        <div class="cause-icon" style="background:#EAF3DE"><i class="ti ti-paw" style="color:#3B6D11" aria-hidden="true"></i></div>
+        <div class="cause-name">Jeev</div>
+        <div class="cause-desc">Animal welfare — rescue, protection, feeding, and medical care for animals in need.</div>
+        <div class="cause-progress-bg"><div class="cause-progress-fill" style="width:45%;background:#639922"></div></div>
+        <div class="cause-footer">
+          <span class="cause-raised" style="color:#3B6D11">₹1.8L raised</span>
+          <span class="cause-pct">45% of goal</span>
+        </div>
+      </div>
+      <div class="cause-card">
+        <div class="cause-icon" style="background:#FAECE7"><i class="ti ti-salad" style="color:#993C1D" aria-hidden="true"></i></div>
+        <div class="cause-name">Sewa</div>
+        <div class="cause-desc">Serving humanity — providing food, clothing, and daily essentials to the underprivileged.</div>
+        <div class="cause-progress-bg"><div class="cause-progress-fill" style="width:83%;background:#D85A30"></div></div>
+        <div class="cause-footer">
+          <span class="cause-raised" style="color:#993C1D">₹4.15L raised</span>
+          <span class="cause-pct">83% of goal</span>
+        </div>
+      </div>
+      <div class="cause-card">
+        <div class="cause-icon" style="background:#E1F5EE"><i class="ti ti-leaf" style="color:#085041" aria-hidden="true"></i></div>
+        <div class="cause-name">Prakriti</div>
+        <div class="cause-desc">Environmental conservation — tree plantation, clean-up drives, and sustainability programs.</div>
+        <div class="cause-progress-bg"><div class="cause-progress-fill" style="width:61%;background:#0F6E56"></div></div>
+        <div class="cause-footer">
+          <span class="cause-raised" style="color:#085041">₹3.05L raised</span>
+          <span class="cause-pct">61% of goal</span>
+        </div>
+      </div>
+      <div class="cause-card">
+        <div class="cause-icon" style="background:#EEEDFE"><i class="ti ti-briefcase" style="color:#3C3489" aria-hidden="true"></i></div>
+        <div class="cause-name">Vikas</div>
+        <div class="cause-desc">Skill development and employability programs to equip youth for the modern workforce.</div>
+        <div class="cause-progress-bg"><div class="cause-progress-fill" style="width:39%;background:#7F77DD"></div></div>
+        <div class="cause-footer">
+          <span class="cause-raised" style="color:#3C3489">₹1.95L raised</span>
+          <span class="cause-pct">39% of goal</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="programs" style="border-bottom:0.5px solid var(--color-border-tertiary)">
+  <div class="container">
+    <p class="section-label">Get involved</p>
+    <h2 class="section-title">Programs & volunteering</h2>
+    <p class="section-sub">Join our growing network. Choose a program that matches your passion and skills.</p>
+    <div class="programs-list">
+      <div class="program-row">
+        <div class="prog-icon" style="background:#E1F5EE"><i class="ti ti-book" style="color:#0F6E56" aria-hidden="true"></i></div>
+        <div class="prog-info">
+          <div class="prog-name">Education Volunteer — BachpanSala</div>
+          <div class="prog-tagline">Teach basic literacy, numeracy, and life skills to children aged 6–14</div>
+        </div>
+        <span class="prog-tag tag-teal">Open</span>
+      </div>
+      <div class="program-row">
+        <div class="prog-icon" style="background:#FAEEDA"><i class="ti ti-tools" style="color:#854F0B" aria-hidden="true"></i></div>
+        <div class="prog-info">
+          <div class="prog-name">Skills Trainer — Udaan & Vikas</div>
+          <div class="prog-tagline">Conduct workshops in digital literacy, tailoring, or entrepreneurship</div>
+        </div>
+        <span class="prog-tag tag-amber">Open</span>
+      </div>
+      <div class="program-row">
+        <div class="prog-icon" style="background:#EAF3DE"><i class="ti ti-leaf" style="color:#3B6D11" aria-hidden="true"></i></div>
+        <div class="prog-info">
+          <div class="prog-name">Eco Warrior — Prakriti</div>
+          <div class="prog-tagline">Organize tree-planting drives and awareness campaigns in your city</div>
+        </div>
+        <span class="prog-tag tag-teal">Open</span>
+      </div>
+      <div class="program-row">
+        <div class="prog-icon" style="background:#FAECE7"><i class="ti ti-camera" style="color:#993C1D" aria-hidden="true"></i></div>
+        <div class="prog-info">
+          <div class="prog-name">Content & Communications</div>
+          <div class="prog-tagline">Help us tell our story through photography, writing, and social media</div>
+        </div>
+        <span class="prog-tag tag-coral">Few spots</span>
+      </div>
+    </div>
+    <div style="margin-top:1.5rem;display:flex;gap:10px">
+      <button class="btn btn-primary" onclick="sendPrompt('How do I register as a volunteer for HopeForward Foundation?')">Apply to volunteer ↗</button>
+      <button class="btn" onclick="sendPrompt('Tell me more about corporate CSR partnerships with HopeForward Foundation')">CSR partnerships ↗</button>
+    </div>
+  </div>
+</section>
+
+<section id="events" style="border-bottom:0.5px solid var(--color-border-tertiary)">
+  <div class="container">
+    <p class="section-label">What's happening</p>
+    <h2 class="section-title">Upcoming events</h2>
+    <div class="event-row">
+      <div class="event-date"><div class="event-day">21</div><div class="event-month">Jun</div></div>
+      <div>
+        <div class="event-title">World Environment Day — Tree Plantation Drive</div>
+        <div class="event-meta"><i class="ti ti-map-pin" style="font-size:12px" aria-hidden="true"></i> Bilaspur, Chhattisgarh &nbsp;·&nbsp; 8:00 AM</div>
+      </div>
+      <span class="tag tag-teal" style="margin-left:auto;white-space:nowrap">Open to all</span>
+    </div>
+    <div class="event-row">
+      <div class="event-date"><div class="event-day">05</div><div class="event-month">Jul</div></div>
+      <div>
+        <div class="event-title">Udaan Skill Fair — Women Entrepreneurship Expo</div>
+        <div class="event-meta"><i class="ti ti-map-pin" style="font-size:12px" aria-hidden="true"></i> Raipur, Chhattisgarh &nbsp;·&nbsp; 10:00 AM</div>
+      </div>
+      <span class="tag tag-amber" style="margin-left:auto;white-space:nowrap">Registration open</span>
+    </div>
+    <div class="event-row" style="border-bottom:none">
+      <div class="event-date"><div class="event-day">15</div><div class="event-month">Aug</div></div>
+      <div>
+        <div class="event-title">Independence Day Sewa Drive — Food & Essentials Distribution</div>
+        <div class="event-meta"><i class="ti ti-map-pin" style="font-size:12px" aria-hidden="true"></i> Multiple cities &nbsp;·&nbsp; All day</div>
+      </div>
+      <span class="tag tag-teal" style="margin-left:auto;white-space:nowrap">Nationwide</span>
+    </div>
+  </div>
+</section>
+
+<section style="border-bottom:0.5px solid var(--color-border-tertiary)">
+  <div class="container">
+    <p class="section-label">What they say</p>
+    <h2 class="section-title">Stories of impact</h2>
+    <p class="section-sub" style="margin-bottom:1.25rem">Real voices from our community.</p>
+    <div class="testimonial-card">
+      <div class="testimonial-text">"After joining BachpanSala, my daughter can now read and write confidently. The volunteers treat the children with such warmth and patience — it's truly life-changing."</div>
+      <div class="testimonial-author">Sunita Devi — Parent, Bilaspur, Chhattisgarh</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-text">"The Udaan skill training gave me the confidence to start my own tailoring business. I now earn enough to support my family independently."</div>
+      <div class="testimonial-author">Rekha Sahu — Udaan Beneficiary, Raipur</div>
+    </div>
+  </div>
+</section>
+
+<section id="donate" style="border-bottom:0.5px solid var(--color-border-tertiary)">
+  <div class="container">
+    <p class="section-label">Make a difference</p>
+    <h2 class="section-title">Donate today</h2>
+    <p class="section-sub">Every rupee is tracked and directed to the cause you choose. Donations are 80G tax-exempt.</p>
+    <div class="donate-box">
+      <p style="font-size:14px;font-weight:500;margin-bottom:.5rem">Select an amount</p>
+      <div class="amount-grid" id="amountGrid">
+        <button class="amount-btn" onclick="selectAmount(this)">₹250</button>
+        <button class="amount-btn selected" onclick="selectAmount(this)">₹500</button>
+        <button class="amount-btn" onclick="selectAmount(this)">₹1,000</button>
+        <button class="amount-btn" onclick="selectAmount(this)">₹5,000</button>
+      </div>
+      <p style="font-size:12px;color:var(--color-text-secondary);margin-bottom:.75rem">Choose a cause to support</p>
+      <div class="donate-cause-select">
+        <div class="cause-pill sel" onclick="selectCause(this)">BachpanSala</div>
+        <div class="cause-pill" onclick="selectCause(this)">Udaan</div>
+        <div class="cause-pill" onclick="selectCause(this)">Sewa</div>
+        <div class="cause-pill" onclick="selectCause(this)">Jeev</div>
+        <div class="cause-pill" onclick="selectCause(this)">Prakriti</div>
+        <div class="cause-pill" onclick="selectCause(this)">Vikas</div>
+      </div>
+      <p style="font-size:12px;color:var(--color-text-secondary);margin:1rem 0 .5rem" id="impactMsg">₹500 = 10 nutritious meals through Sewa</p>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:12px" onclick="sendPrompt('I want to donate ₹500 to the BachpanSala cause. How do I proceed?')">
+        <i class="ti ti-heart" aria-hidden="true"></i> Proceed to donate ↗
+      </button>
+      <p style="font-size:11px;color:var(--color-text-secondary);margin-top:10px">Secured by Razorpay · 80G receipt issued · Your data is never shared</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:0.5px solid var(--color-border-tertiary)">
+  <div class="container">
+    <p class="section-label">Reach us</p>
+    <h2 class="section-title">Contact us</h2>
+    <p class="section-sub">We'd love to hear from you — whether you're a donor, volunteer, or corporate partner.</p>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="contact-icon"><i class="ti ti-map-pin" aria-hidden="true"></i></div>
+        <div>
+          <div class="contact-label">Address</div>
+          <div class="contact-value">Ward No. 5, Sipat Ujwal Nagar, Bilaspur, Chhattisgarh — 495555</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="ti ti-mail" aria-hidden="true"></i></div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">support@hopeforward.org.in</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="ti ti-phone" aria-hidden="true"></i></div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">+91 62673 09902</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="ti ti-brand-instagram" aria-hidden="true"></i></div>
+        <div>
+          <div class="contact-label">Social media</div>
+          <div class="contact-value">@hopeforward on Instagram & Facebook</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:1.25rem;display:flex;gap:8px">
+      <button class="btn btn-primary" onclick="sendPrompt('I want to partner with HopeForward Foundation for CSR. Who should I contact?')">Partner enquiry ↗</button>
+      <button class="btn" onclick="sendPrompt('How can I get an 80G donation receipt from HopeForward Foundation?')">80G receipt query ↗</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo"><div class="logo-mark"><i class="ti ti-heart" aria-hidden="true"></i></div> HopeForward</div>
+        <p>A Section 8 non-profit working across education, empowerment, welfare, and sustainability in India.</p>
+        <div class="cert-badges" style="margin-top:10px">
+          <span class="cert">80G</span><span class="cert">12A</span><span class="cert">CSR-1</span><span class="cert">ISO 9001</span>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Quick links</div>
+        <a class="footer-link" href="#about">About us</a>
+        <a class="footer-link" href="#causes">Our causes</a>
+        <a class="footer-link" href="#programs">Volunteer</a>
+        <a class="footer-link" href="#events">Events</a>
+        <a class="footer-link" href="#donate">Donate</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Legal</div>
+        <a class="footer-link" href="#">Privacy policy</a>
+        <a class="footer-link" href="#">Terms of use</a>
+        <a class="footer-link" href="#">Annual report</a>
+        <a class="footer-link" href="#">Donor FAQ</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 HopeForward Foundation. All rights reserved.</span>
+      <span>Built with AI · Powered by compassion</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function scrollTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+document.querySelectorAll('.nav-link').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=a.getAttribute('href').replace('#','');
+    document.getElementById(t)?.scrollIntoView({behavior:'smooth'});
+    document.querySelectorAll('.nav-link').forEach(x=>x.classList.remove('active'));
+    a.classList.add('active');
+  });
+});
+function selectAmount(btn){
+  document.querySelectorAll('.amount-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  updateImpact();
+}
+function selectCause(pill){
+  document.querySelectorAll('.cause-pill').forEach(p=>p.classList.remove('sel'));
+  pill.classList.add('sel');
+  updateImpact();
+}
+const impacts={
+  'BachpanSala':{'₹250':'school supplies for 2 children','₹500':'a week of education for 5 children','₹1,000':'uniforms and books for 4 children','₹5,000':'a month of education for a classroom'},
+  'Udaan':{'₹250':'skill training materials for 1 woman','₹500':'a week of entrepreneurship training','₹1,000':'business starter kit for 1 woman','₹5,000':'full training program for 3 women'},
+  'Sewa':{'₹250':'5 nutritious meals','₹500':'10 nutritious meals','₹1,000':'food kits for 3 families','₹5,000':'a month of meals for 10 people'},
+  'Jeev':{'₹250':'feed 5 animals for a day','₹500':'medical care for 1 rescue animal','₹1,000':'shelter supplies for 10 animals','₹5,000':'full animal rescue operation'},
+  'Prakriti':{'₹250':'plant 5 saplings','₹500':'a local clean-up drive','₹1,000':'plant 20 trees with care kits','₹5,000':'fund a full plantation camp'},
+  'Vikas':{'₹250':'digital literacy materials','₹500':'vocational training for 1 youth','₹1,000':'full course enrollment for 1 youth','₹5,000':'training camp for 10 youth'},
+};
+function updateImpact(){
+  const amt=document.querySelector('.amount-btn.selected')?.textContent||'₹500';
+  const cause=document.querySelector('.cause-pill.sel')?.textContent||'Sewa';
+  const msg=impacts[cause]?.[amt]||'makes a meaningful impact';
+  document.getElementById('impactMsg').textContent=`${amt} = ${msg}`;
+}
+updateImpact();
+</script>
